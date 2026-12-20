@@ -28,10 +28,11 @@
   <div id="inventory" class="panel inventory">
     <div><span class="coin">●</span> Монеты: <b id="coinText">0</b></div>
     <button id="useApple" title="Восстанавливает здоровье"><span>🍎</span> <b id="appleText">0</b></button>
+    <button id="usePotion" title="Восстанавливает 50% максимального здоровья"><span>🧪</span> <b id="potionText">0</b></button>
     <div class="armor-hud"><span>Броня</span> <b id="armorText">Нет</b>
       <div class="armor-bar"><i id="armorFill"></i></div>
     </div>
-    <div class="weapon-hud"><span>Оружие:</span> <b id="weaponText">Базовый меч 5</b></div>
+    <div class="weapon-hud"><span>Оружие:</span> <b id="weaponText">Базовый меч 8</b></div>
   </div>
 
   <div id="dialog" class="hidden">
@@ -70,14 +71,19 @@
         <span><b>Красное яблоко</b><small>Восстанавливает 35 здоровья</small></span>
         <strong>4 монеты</strong>
       </button>
+      <button class="shop-item" data-item="potion">
+        <span class="shop-icon">🧪</span>
+        <span><b>Зелье здоровья</b><small>Восстанавливает 50% максимального здоровья</small></span>
+        <strong>20 монет</strong>
+      </button>
       <button class="shop-item" data-item="sword">
         <span class="shop-icon">⚔</span>
-        <span><b>Усовершенствованный меч</b><small id="swordItemText">Урон: 7</small></span>
+        <span><b>Усовершенствованный меч</b><small id="swordItemText">Урон: 10, радиус +2</small></span>
         <strong id="swordItemPrice">10 монет</strong>
       </button>
       <button class="shop-item" data-item="elite-sword">
         <span class="shop-icon">†</span>
-        <span><b>Продвинутый меч</b><small>Урон: 10</small></span>
+        <span><b>Продвинутый меч</b><small>Урон: 13, радиус +4</small></span>
         <strong>20 монет</strong>
       </button>
       <button id="closeShop" class="close-shop">ЗАКРЫТЬ <kbd>P</kbd></button>
@@ -101,6 +107,38 @@
     </div>
   </div>
 
+  <div id="endingScreen" class="hidden overlay">
+    <div class="ending-card">
+      <div class="eyebrow">ЭПИЛОГ</div>
+      <h1>Ваша семья<br>спасена</h1>
+      <p>Роланд и Елена наконец дома.</p>
+      <button id="endingMenuButton">В ГЛАВНОЕ МЕНЮ</button>
+    </div>
+  </div>
+
+  <div id="deathScreen" class="hidden overlay">
+    <div class="death-card">
+      <div class="eyebrow">ПУТЬ ПРЕРВАН</div>
+      <h1>Роланд пал</h1>
+      <p>Выберите: начать путь заново или продолжить с сохранённым прогрессом.</p>
+      <table class="death-stats">
+        <tbody>
+          <tr><th>Здоровье</th><td id="deathHealth"></td></tr>
+          <tr><th>Этап прохождения</th><td id="deathQuest"></td></tr>
+          <tr><th>Монеты</th><td id="deathCoins"></td></tr>
+          <tr><th>Яблоки</th><td id="deathApples"></td></tr>
+          <tr><th>Улучшения</th><td id="deathUpgrades"></td></tr>
+          <tr><th>Снаряжение</th><td id="deathEquipment"></td></tr>
+        </tbody>
+      </table>
+      <div id="deathMessage" class="death-message"></div>
+      <div class="death-actions">
+        <button id="deathRestartButton">НАЧАТЬ ЗАНОВО</button>
+        <button id="deathContinueButton">ПРОДОЛЖИТЬ С ТОГО ЖЕ МЕСТА — 30 МОНЕТ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="start" class="overlay">
     <div class="title-card">
       <div class="eyebrow">САГА О ЧЕРНОМ БОЛОТЕ</div>
@@ -110,7 +148,6 @@
       <div class="controls">
         <span><kbd>WASD</kbd> движение</span>
         <span><kbd>Пробел</kbd> атака</span>
-        <span><kbd>Shift</kbd> рывок</span>
         <span><kbd>E</kbd> разговор</span>
         <span><kbd>P</kbd> магазин</span>
         <span><kbd>ESC</kbd> главное меню</span>
