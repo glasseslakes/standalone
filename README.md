@@ -1,0 +1,2 @@
+# standalone
+game standalone prost
