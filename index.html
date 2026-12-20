@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Клятва Тёмного Болотa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div class="panel stats">
+      <div class="portrait"><span>⚔</span></div>
+      <div class="stat-lines">
+        <div class="name">Сэр Роланд <span id="level">Ур. 1</span></div>
+        <div class="bar health"><i id="healthFill"></i><b id="healthText"></b></div>
+        <div class="bar stamina"><i id="staminaFill"></i><b id="staminaText"></b></div>
+      </div>
+    </div>
+    <div class="panel quest">
+      <div class="quest-title">ГЛАВНОЕ ЗАДАНИЕ</div>
+      <div id="questText">Найти князя в Первой Деревне</div>
+      <div id="questProgress" aria-label="Прогресс сюжетных этапов"></div>
+    </div>
+  </div>
+
+  <div id="inventory" class="panel inventory">
+    <div><span class="coin">●</span> Монеты: <b id="coinText">0</b></div>
+    <button id="useApple" title="Восстанавливает здоровье"><span>🍎</span> <b id="appleText">0</b></button>
+    <div class="armor-hud"><span>Броня</span> <b id="armorText">Нет</b>
+      <div class="armor-bar"><i id="armorFill"></i></div>
+    </div>
+    <div class="weapon-hud"><span>Оружие:</span> <b id="weaponText">Базовый меч 5</b></div>
+  </div>
+
+  <div id="dialog" class="hidden">
+    <div id="speaker"></div>
+    <div id="dialogText"></div>
+    <div id="dialogHint">E - продолжить</div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="interactHint" class="hidden"></div>
+
+  <div id="shop" class="hidden overlay">
+    <div class="menu-card shop-card">
+      <h2>Старинная лавка</h2>
+      <p>Товары на все случаи пути</p>
+      <div class="shop-wallet">Монеты: <strong id="shopCoins">0</strong> <span class="coin">●</span></div>
+      <button class="shop-item" data-item="armor">
+        <span class="shop-icon">◆</span>
+        <span><b>Кольчуга рыцаря</b><small>Защита + прочность 100</small></span>
+        <strong>12 монет</strong>
+      </button>
+      <button class="shop-item" data-item="apple">
+        <span class="shop-icon">🍎</span>
+        <span><b>Красное яблоко</b><small>Восстанавливает 35 здоровья</small></span>
+        <strong>4 монеты</strong>
+      </button>
+      <button class="shop-item" data-item="sword">
+        <span class="shop-icon">⚔</span>
+        <span><b>Усовершенствованный меч</b><small id="swordItemText">Урон: 7</small></span>
+        <strong id="swordItemPrice">10 монет</strong>
+      </button>
+      <button class="shop-item" data-item="elite-sword">
+        <span class="shop-icon">†</span>
+        <span><b>Продвинутый меч</b><small>Урон: 10</small></span>
+        <strong>20 монет</strong>
+      </button>
+      <button id="closeShop" class="close-shop">ЗАКРЫТЬ <kbd>P</kbd></button>
+    </div>
+  </div>
+
+  <div id="upgrade" class="hidden overlay">
+    <div class="menu-card">
+      <h2>Достижение уровня</h2>
+      <p>Выберите улучшение персонажа</p>
+      <div class="points">Очки навыков: <strong id="skillPoints">1</strong></div>
+      <button class="upgrade-btn" data-stat="strength">
+        <span class="icon">⚔</span><span><b>Сила</b><small id="strengthValue">Урон: 20</small></span>
+      </button>
+      <button class="upgrade-btn" data-stat="stamina">
+        <span class="icon">◆</span><span><b>Выносливость</b><small id="staminaValue">Запас: 100</small></span>
+      </button>
+      <button class="upgrade-btn" data-stat="health">
+        <span class="icon">♥</span><span><b>Здоровье</b><small id="healthValue">Запас: 100</small></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="start" class="overlay">
+    <div class="title-card">
+      <div class="eyebrow">САГА О ЧЕРНОМ БОЛОТЕ</div>
+      <h1>Клятва<br>Рыцаря</h1>
+      <p>Его жена похищена. Три королевства молчат.<br>Настало время вернуть то, что принадлежит тебе.</p>
+      <button id="startButton">НАЧАТЬ ПУТЬ</button>
+      <div class="controls">
+        <span><kbd>WASD</kbd> движение</span>
+        <span><kbd>Пробел</kbd> атака</span>
+        <span><kbd>Shift</kbd> рывок</span>
+        <span><kbd>E</kbd> разговор</span>
+        <span><kbd>P</kbd> магазин</span>
+        <span><kbd>ESC</kbd> главное меню</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
