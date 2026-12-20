@@ -8,6 +8,7 @@ const W = 1800, H = 1200;
 const keys = {};
 let started = false, last = 0, dialog = null, paused = false, camera = { x: 0, y: 0 };
 let xp = 0, nextXp = 100, skillPoints = 0, questStage = 0, goblinsKilled = 0;
+const touchMove={x:0,y:0};
 let insideHouse = null;
 let insideCastle = null;
 let insideNest = null;
@@ -81,14 +82,67 @@ addEventListener("keydown", e => {
     toggleShop();
   }
   if (e.key === " " && !dialog) attack();
-  if (e.key.toLowerCase() === "e" && !e.repeat) {
-    if (dialog) advanceDialog();
-    else interact();
-  }
+  if (e.key.toLowerCase() === "e" && !e.repeat) performInteract();
   if (["w","a","s","d"," ","shift"].includes(e.key.toLowerCase())) e.preventDefault();
 });
 addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
 canvas.addEventListener("mousedown", () => { if(started && !paused && !dialog) attack(); });
+
+function performInteract(){
+  if(!started||paused)return;
+  if(dialog)advanceDialog();
+  else interact();
+}
+
+const joystickBase=document.getElementById("joystickBase");
+const joystickStick=document.getElementById("joystickStick");
+let joystickPointer=null;
+
+function moveJoystick(event){
+  const bounds=joystickBase.getBoundingClientRect();
+  const centerX=bounds.left+bounds.width/2;
+  const centerY=bounds.top+bounds.height/2;
+  const maxRadius=bounds.width*.32;
+  let dx=event.clientX-centerX;
+  let dy=event.clientY-centerY;
+  const distance=Math.hypot(dx,dy);
+  if(distance>maxRadius){dx=dx/distance*maxRadius;dy=dy/distance*maxRadius;}
+  touchMove.x=dx/maxRadius;
+  touchMove.y=dy/maxRadius;
+  joystickStick.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+}
+
+joystickBase.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  joystickPointer=event.pointerId;
+  joystickBase.setPointerCapture(joystickPointer);
+  moveJoystick(event);
+});
+joystickBase.addEventListener("pointermove",event=>{
+  if(event.pointerId===joystickPointer)moveJoystick(event);
+});
+function releaseJoystick(event){
+  if(event.pointerId!==joystickPointer)return;
+  joystickPointer=null;
+  touchMove.x=0;touchMove.y=0;
+  joystickStick.style.transform="translate(-50%,-50%)";
+}
+joystickBase.addEventListener("pointerup",releaseJoystick);
+joystickBase.addEventListener("pointercancel",releaseJoystick);
+
+const touchAttack=document.getElementById("touchAttack");
+touchAttack.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  if(started&&!paused&&!dialog)attack();
+});
+document.getElementById("touchInteract").addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  performInteract();
+});
+document.getElementById("touchShop").addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  if(started)toggleShop();
+});
 
 function advanceDialog() {
   if (!dialog) return;
@@ -465,8 +519,8 @@ function update(dt) {
   player.attack=Math.max(0,player.attack-dt);player.attackCd=Math.max(0,player.attackCd-dt);
   player.invulnerable=Math.max(0,player.invulnerable-dt);player.dashCd=Math.max(0,player.dashCd-dt);
 
-  let dx=(keys.d?1:0)-(keys.a?1:0);
-  let dy=(keys.s?1:0)-(keys.w?1:0);
+  let dx=(keys.d?1:0)-(keys.a?1:0)+touchMove.x;
+  let dy=(keys.s?1:0)-(keys.w?1:0)+touchMove.y;
   player.moving=Boolean(dx||dy);
   if(dx||dy){ const l=Math.hypot(dx,dy);dx/=l;dy/=l;player.dir=dx||player.dir;player.dirY=dy||0;player.walk+=dt*10;
     if(player.dir<0) player.dir=-1;

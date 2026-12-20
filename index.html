@@ -43,6 +43,18 @@
   <div id="toast"></div>
   <div id="interactHint" class="hidden"></div>
 
+  <div id="touchControls" class="touch-controls" aria-label="Сенсорное управление">
+    <div id="joystickBase" class="joystick-base" role="application" aria-label="Джойстик движения">
+      <div class="joystick-ring"></div>
+      <div id="joystickStick" class="joystick-stick"></div>
+    </div>
+    <div class="touch-actions">
+      <button id="touchAttack" class="touch-button attack-button" aria-label="Атаковать">⚔<small>Удар</small></button>
+      <button id="touchInteract" class="touch-button interact-button" aria-label="Взаимодействовать">E<small>Действие</small></button>
+      <button id="touchShop" class="touch-button shop-button" aria-label="Открыть магазин">P<small>Магазин</small></button>
+    </div>
+  </div>
+
   <div id="shop" class="hidden overlay">
     <div class="menu-card shop-card">
       <h2>Старинная лавка</h2>
@@ -102,6 +114,7 @@
         <span><kbd>E</kbd> разговор</span>
         <span><kbd>P</kbd> магазин</span>
         <span><kbd>ESC</kbd> главное меню</span>
+        <span class="touch-help">На телефоне: джойстик — ходьба, кнопки — удар и действие</span>
       </div>
     </div>
   </div>

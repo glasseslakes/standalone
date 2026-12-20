@@ -34,7 +34,7 @@ canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated
 
 #dialog { position: fixed; left: 50%; bottom: 45px; transform: translateX(-50%); width: min(720px, calc(100vw - 60px)); min-height: 125px;
   box-sizing: border-box; padding: 18px 24px 22px; background: rgba(16, 21, 16, .95); border: 2px solid #958862;
-  box-shadow: 0 6px 24px #000b, inset 0 0 0 3px #293127; }
+  box-shadow: 0 6px 24px #000b, inset 0 0 0 3px #293127; z-index: 10; }
 #speaker { color: #d0b96f; font-family: Cinzel, serif; font-size: 14px; margin-bottom: 8px; }
 #dialogText { font-size: 17px; line-height: 25px; }
 #dialogHint { position: absolute; right: 12px; bottom: 7px; color: #888; font-size: 10px; }
@@ -95,6 +95,58 @@ kbd { display: inline-block; min-width: 22px; padding: 3px 5px; margin-right: 3p
 .close-shop { margin-top: 12px; height: 40px; min-width: 180px; border: 1px solid #77765f; background: #4c3028;
   color: #eee2b7; cursor: pointer; }
 
+.touch-controls { display: none; }
+@media (pointer: coarse), (max-width: 760px) {
+  .touch-controls { display: block; position: fixed; inset: 0; z-index: 9; pointer-events: none; touch-action: none; }
+  .joystick-base { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom));
+    width: 136px; height: 136px; border-radius: 50%; background: rgba(22,28,22,.58); border: 2px solid #a69a69;
+    box-shadow: inset 0 0 0 8px rgba(0,0,0,.2); pointer-events: auto; touch-action: none; }
+  .joystick-ring { position: absolute; inset: 25px; border: 1px solid rgba(238,226,183,.3); border-radius: 50%; }
+  .joystick-stick { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; transform: translate(-50%,-50%);
+    border-radius: 50%; background: linear-gradient(145deg,#d5c795,#79734f); border: 2px solid #e8ddb3;
+    box-shadow: 0 3px 8px #0009; }
+  .touch-actions { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+    display: flex; align-items: flex-end; gap: 9px; pointer-events: auto; }
+  .touch-button { width: 66px; height: 66px; padding: 7px 3px; border-radius: 50%; border: 2px solid #b5a775;
+    background: rgba(26,32,24,.82); color: #f4edda; font: 700 20px Cinzel,serif; box-shadow: 0 3px 10px #0009;
+    touch-action: none; user-select: none; -webkit-user-select: none; }
+  .touch-button small { display: block; font: 10px "Roboto Condensed",sans-serif; white-space: nowrap; }
+  .attack-button { width: 76px; height: 76px; background: rgba(122,36,32,.88); }
+  .interact-button { background: rgba(72,86,55,.88); }
+  .touch-button:active { transform: scale(.93); filter: brightness(1.25); }
+  #dialog { bottom: 155px; width: calc(100vw - 24px); min-height: 95px; padding: 12px 14px 20px; }
+  #dialogText { font-size: 15px; line-height: 20px; }
+  #dialogHint { right: 9px; bottom: 5px; }
+  #hud { inset: max(8px, env(safe-area-inset-top)) 8px auto 8px; gap: 8px; align-items: flex-start; }
+  .stats { width: min(48vw, 260px); height: 68px; padding: 5px; }
+  .portrait { width: 48px; height: 52px; font-size: 27px; }
+  .stat-lines { padding-left: 6px; min-width: 0; }
+  .name { font-size: 11px; height: 18px; }
+  .name span { font-size: 10px; }
+  .bar { height: 14px; margin: 2px 0; }
+  .bar b { font-size: 9px; line-height: 13px; }
+  .quest { width: min(43vw, 250px); padding: 8px; }
+  .quest-title { font-size: 9px; letter-spacing: 1px; margin-bottom: 4px; }
+  #questText { font-size: 11px; line-height: 14px; }
+  #questProgress { margin-top: 5px; }
+  .quest-step { width: 18px; }
+  .inventory { left: 8px; bottom: 164px; width: 150px; min-height: 0; padding: 5px 7px; grid-template-columns: 1fr 40px; gap: 3px 5px; font-size: 11px; }
+  .armor-hud { grid-template-columns: 40px 1fr; }
+  .weapon-hud { font-size: 10px; }
+  .armor-hud b { font-size: 10px; }
+  .armor-bar { margin-top: 1px; }
+  #interactHint { bottom: 146px; font-size: 11px; }
+  #toast { top: 90px; max-width: calc(100vw - 30px); text-align: center; }
+  .menu-card, .shop-card { width: calc(100vw - 32px); max-width: 470px; max-height: calc(100dvh - 30px); overflow-y: auto; padding: 16px; }
+  .shop-item { min-height: 62px; grid-template-columns: 40px 1fr auto; margin: 5px 0; }
+  .shop-item b { font-size: 13px; }
+  .shop-item small, .shop-item > strong { font-size: 11px; }
+  .shop-icon { font-size: 22px; }
+  .title-card h1 { font-size: clamp(52px, 13vw, 76px); }
+  .title-card p { font-size: 14px; line-height: 21px; }
+  .controls { gap: 8px; margin-top: 18px; }
+}
+
 </style>
 </head>
 <body>
@@ -133,6 +185,18 @@ kbd { display: inline-block; min-width: 22px; padding: 3px 5px; margin-right: 3p
 
   <div id="toast"></div>
   <div id="interactHint" class="hidden"></div>
+
+  <div id="touchControls" class="touch-controls" aria-label="Сенсорное управление">
+    <div id="joystickBase" class="joystick-base" role="application" aria-label="Джойстик движения">
+      <div class="joystick-ring"></div>
+      <div id="joystickStick" class="joystick-stick"></div>
+    </div>
+    <div class="touch-actions">
+      <button id="touchAttack" class="touch-button attack-button" aria-label="Атаковать">⚔<small>Удар</small></button>
+      <button id="touchInteract" class="touch-button interact-button" aria-label="Взаимодействовать">E<small>Действие</small></button>
+      <button id="touchShop" class="touch-button shop-button" aria-label="Открыть магазин">P<small>Магазин</small></button>
+    </div>
+  </div>
 
   <div id="shop" class="hidden overlay">
     <div class="menu-card shop-card">
@@ -208,6 +272,7 @@ const W = 1800, H = 1200;
 const keys = {};
 let started = false, last = 0, dialog = null, paused = false, camera = { x: 0, y: 0 };
 let xp = 0, nextXp = 100, skillPoints = 0, questStage = 0, goblinsKilled = 0;
+const touchMove={x:0,y:0};
 let insideHouse = null;
 let insideCastle = null;
 let insideNest = null;
@@ -281,14 +346,67 @@ addEventListener("keydown", e => {
     toggleShop();
   }
   if (e.key === " " && !dialog) attack();
-  if (e.key.toLowerCase() === "e" && !e.repeat) {
-    if (dialog) advanceDialog();
-    else interact();
-  }
+  if (e.key.toLowerCase() === "e" && !e.repeat) performInteract();
   if (["w","a","s","d"," ","shift"].includes(e.key.toLowerCase())) e.preventDefault();
 });
 addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
 canvas.addEventListener("mousedown", () => { if(started && !paused && !dialog) attack(); });
+
+function performInteract(){
+  if(!started||paused)return;
+  if(dialog)advanceDialog();
+  else interact();
+}
+
+const joystickBase=document.getElementById("joystickBase");
+const joystickStick=document.getElementById("joystickStick");
+let joystickPointer=null;
+
+function moveJoystick(event){
+  const bounds=joystickBase.getBoundingClientRect();
+  const centerX=bounds.left+bounds.width/2;
+  const centerY=bounds.top+bounds.height/2;
+  const maxRadius=bounds.width*.32;
+  let dx=event.clientX-centerX;
+  let dy=event.clientY-centerY;
+  const distance=Math.hypot(dx,dy);
+  if(distance>maxRadius){dx=dx/distance*maxRadius;dy=dy/distance*maxRadius;}
+  touchMove.x=dx/maxRadius;
+  touchMove.y=dy/maxRadius;
+  joystickStick.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+}
+
+joystickBase.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  joystickPointer=event.pointerId;
+  joystickBase.setPointerCapture(joystickPointer);
+  moveJoystick(event);
+});
+joystickBase.addEventListener("pointermove",event=>{
+  if(event.pointerId===joystickPointer)moveJoystick(event);
+});
+function releaseJoystick(event){
+  if(event.pointerId!==joystickPointer)return;
+  joystickPointer=null;
+  touchMove.x=0;touchMove.y=0;
+  joystickStick.style.transform="translate(-50%,-50%)";
+}
+joystickBase.addEventListener("pointerup",releaseJoystick);
+joystickBase.addEventListener("pointercancel",releaseJoystick);
+
+const touchAttack=document.getElementById("touchAttack");
+touchAttack.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  if(started&&!paused&&!dialog)attack();
+});
+document.getElementById("touchInteract").addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  performInteract();
+});
+document.getElementById("touchShop").addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  if(started)toggleShop();
+});
 
 function advanceDialog() {
   if (!dialog) return;
@@ -665,8 +783,8 @@ function update(dt) {
   player.attack=Math.max(0,player.attack-dt);player.attackCd=Math.max(0,player.attackCd-dt);
   player.invulnerable=Math.max(0,player.invulnerable-dt);player.dashCd=Math.max(0,player.dashCd-dt);
 
-  let dx=(keys.d?1:0)-(keys.a?1:0);
-  let dy=(keys.s?1:0)-(keys.w?1:0);
+  let dx=(keys.d?1:0)-(keys.a?1:0)+touchMove.x;
+  let dy=(keys.s?1:0)-(keys.w?1:0)+touchMove.y;
   player.moving=Boolean(dx||dy);
   if(dx||dy){ const l=Math.hypot(dx,dy);dx/=l;dy/=l;player.dir=dx||player.dir;player.dirY=dy||0;player.walk+=dt*10;
     if(player.dir<0) player.dir=-1;
